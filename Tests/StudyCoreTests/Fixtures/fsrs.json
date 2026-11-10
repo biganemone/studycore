@@ -1,0 +1,108 @@
+[
+ [
+  {
+   "days": 0,
+   "grade": 3,
+   "stability": 2.3065,
+   "difficulty": 2.118103970459015,
+   "interval": 2
+  },
+  {
+   "days": 1,
+   "grade": 3,
+   "stability": 7.315300744077282,
+   "difficulty": 2.1169858664885557,
+   "interval": 7
+  },
+  {
+   "days": 3,
+   "grade": 3,
+   "stability": 19.825345216081345,
+   "difficulty": 2.115868880622067,
+   "interval": 20
+  },
+  {
+   "days": 8,
+   "grade": 3,
+   "stability": 48.15481344939123,
+   "difficulty": 2.114753011741445,
+   "interval": 48
+  }
+ ],
+ [
+  {
+   "days": 0,
+   "grade": 1,
+   "stability": 0.212,
+   "difficulty": 6.4133,
+   "interval": 1
+  },
+  {
+   "days": 0.01,
+   "grade": 3,
+   "stability": 0.24668918777567272,
+   "difficulty": 6.4078867,
+   "interval": 1
+  },
+  {
+   "days": 1,
+   "grade": 3,
+   "stability": 2.0192493965623526,
+   "difficulty": 6.4024788133,
+   "interval": 2
+  },
+  {
+   "days": 2,
+   "grade": 1,
+   "stability": 0.5256024079340921,
+   "difficulty": 8.808519249075779,
+   "interval": 1
+  },
+  {
+   "days": 1,
+   "grade": 3,
+   "stability": 1.5816398413222095,
+   "difficulty": 8.800710729826703,
+   "interval": 2
+  }
+ ],
+ [
+  {
+   "days": 0,
+   "grade": 4,
+   "stability": 8.2956,
+   "difficulty": 1,
+   "interval": 8
+  },
+  {
+   "days": 10,
+   "grade": 4,
+   "stability": 75.34793426058445,
+   "difficulty": 1,
+   "interval": 75
+  }
+ ],
+ [
+  {
+   "days": 0,
+   "grade": 2,
+   "stability": 1.2931,
+   "difficulty": 5.112170705601055,
+   "interval": 1
+  },
+  {
+   "days": 2,
+   "grade": 2,
+   "stability": 4.469455348270165,
+   "difficulty": 6.746231141532862,
+   "interval": 4
+  },
+  {
+   "days": 5,
+   "grade": 3,
+   "stability": 13.108338456933353,
+   "difficulty": 6.740484910391329,
+   "interval": 13
+  }
+ ]
+]

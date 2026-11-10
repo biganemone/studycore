@@ -1,0 +1,78 @@
+import XCTest
+@testable import StudyCore
+
+private func fixture(_ name: String) -> URL {
+    Bundle.module.url(forResource: name, withExtension: nil, subdirectory: "Fixtures")!
+}
+
+final class LatinTextTests: XCTestCase {
+    /// Vectors produced by latin-tutor's pipeline/latin_text.py (Tests/make_fixtures.py).
+    func testMatchesPipeline() throws {
+        let data = try Data(contentsOf: fixture("latin_text.json"))
+        let v = try JSONSerialization.jsonObject(with: data) as! [String: [String: String]]
+        for (word, expected) in v["key"]! { XCTAssertEqual(LatinText.key(word), expected, word) }
+        for (word, expected) in v["clean"]! { XCTAssertEqual(LatinText.clean(word), expected, word) }
+        for (text, expected) in v["answerKey"]! { XCTAssertEqual(LatinText.answerKey(text), expected, text) }
+    }
+
+    func testAnswersIgnoreMacronsCaseAndPunctuation() {
+        XCTAssertEqual(LatinText.answerKey("Fīliae, puellae!"), LatinText.answerKey("filiae puellae"))
+        XCTAssertNotEqual(LatinText.answerKey("puellae filiae"), LatinText.answerKey("filiae puellae"))
+    }
+}
+
+final class FSRSTests: XCTestCase {
+    /// Review histories from ancient-languages' pipeline/fsrs_check.py, the scheduler's Python twin.
+    func testMatchesPythonTwin() throws {
+        let data = try Data(contentsOf: fixture("fsrs.json"))
+        let cases = try JSONSerialization.jsonObject(with: data) as! [[[String: Double]]]
+        let fsrs = FSRS()
+        for steps in cases {
+            var memory: FSRS.Memory?
+            for step in steps {
+                let grade = FSRS.Grade(rawValue: Int(step["grade"]!))!
+                memory = fsrs.review(memory, elapsedDays: step["days"]!, grade: grade)
+                XCTAssertEqual(memory!.stability, step["stability"]!, accuracy: 1e-9)
+                XCTAssertEqual(memory!.difficulty, step["difficulty"]!, accuracy: 1e-9)
+                XCTAssertEqual(fsrs.interval(stability: memory!.stability), step["interval"]!)
+            }
+        }
+    }
+
+    func testCardStateReview() {
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        var card = CardState(due: start, introduced: start)
+        card = card.reviewed(.good, now: start)
+        XCTAssertEqual(card.reps, 1)
+        XCTAssertGreaterThan(card.due, start)
+        let missed = card.reviewed(.again, now: card.due)
+        XCTAssertEqual(missed.lapses, 1)
+        XCTAssertEqual(missed.due.timeIntervalSince(card.due), FSRS().relearnDelay, accuracy: 1)
+    }
+}
+
+final class LexiconReaderTests: XCTestCase {
+    func testResolveAndForms() throws {
+        let reader = try LexiconReader(url: fixture("lexicon.db"))
+        let r = reader.resolve(lemmaKey: "silua")
+        XCTAssertEqual(r.entries.map(\.dictionary), ["dooge", "lewis"])
+        XCTAssertEqual(r.entries.first?.html, "<b>silva</b>, <i>forest</i>")
+        XCTAssertEqual(r.shortDefinitions.first?.text, "forest")
+        let forms = reader.readings(formKey: LatinText.key("silvae"))
+        XCTAssertEqual(forms.map(\.features), ["fem gen sg", "fem nom/voc pl"])
+        XCTAssertEqual(reader.meta("build"), "test")
+        XCTAssertTrue(reader.resolve(lemmaKey: "nothing").entries.isEmpty)
+    }
+}
+
+final class ParseFormatterTests: XCTestCase {
+    func testMorpheus() {
+        XCTAssertEqual(ParseFormatter.morpheus("fem nom/voc pl"), "feminine · nominative/vocative · plural")
+        XCTAssertEqual(ParseFormatter.morpheusShort("imperf ind act 2nd pl"), "imperf. ind. act. 2nd plur.")
+        XCTAssertEqual(ParseFormatter.morpheusShort("masc gen sg"), "masc. gen. sing.")
+    }
+
+    func testAGDT() {
+        XCTAssertEqual(ParseFormatter.describe("v3spia---"), "verb · 3rd person · singular · present · indicative · active")
+    }
+}

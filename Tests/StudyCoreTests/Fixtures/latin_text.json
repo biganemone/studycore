@@ -1,0 +1,52 @@
+{
+ "key": {
+  "Cælum": "caelum",
+  "ejus": "eius",
+  "virumque": "uirumque",
+  "laudō": "laudo",
+  "dico#2": "dico",
+  "Vergi´lī": "uergili",
+  "Fīliae": "filiae",
+  "æquus": "aequus",
+  "Iūlia": "iulia",
+  "ab-dūcō": "abduco",
+  "jūs": "ius",
+  "ŭbi": "ubi",
+  "Ōceanum": "oceanum",
+  "re´gō": "rego",
+  "nūntia-t": "nuntiat",
+  "Mūnīminī": "munimini",
+  "cōnsul": "consul",
+  "Ēīus": "eius",
+  "  silva  ": "silua"
+ },
+ "clean": {
+  "Cælum": "Cælum",
+  "ejus": "ejus",
+  "virumque": "virumque",
+  "laudō": "laudō",
+  "dico#2": "dico#2",
+  "Vergi´lī": "Vergilī",
+  "Fīliae": "Fīliae",
+  "æquus": "æquus",
+  "Iūlia": "Iūlia",
+  "ab-dūcō": "ab-dūcō",
+  "jūs": "jūs",
+  "ŭbi": "ŭbi",
+  "Ōceanum": "Ōceanum",
+  "re´gō": "regō",
+  "nūntia-t": "nūntia-t",
+  "Mūnīminī": "Mūnīminī",
+  "cōnsul": "cōnsul",
+  "Ēīus": "Ēīus",
+  "  silva  ": "silva"
+ },
+ "answerKey": {
+  "Fīliae, puellae!": "filiae puellae",
+  "Rhēnus est in Germāniā, patriā meā.": "rhenus est in germania patria mea",
+  "Tē vetō, mī fīlī, adpropinquāre.”": "te ueto mi fili adpropinquare",
+  "Laudāris or laudāre": "laudaris or laudare",
+  "Caesar’s men": "caesar’s men",
+  "  multī   Germānī  ": "multi germani"
+ }
+}
