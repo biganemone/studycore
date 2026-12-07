@@ -73,6 +73,42 @@ final class FSRSTests: XCTestCase {
     }
 }
 
+final class StudyProgressTests: XCTestCase {
+    private func card(stability: Double?, reps: Int) -> CardState {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        return CardState(memory: stability.map { FSRS.Memory(stability: $0, difficulty: 5) },
+                         due: now, reps: reps, introduced: now)
+    }
+
+    func testStartedAndSolid() {
+        var p = StudyProgress()
+        p.add([nil])                                                    // not introduced
+        p.add([card(stability: 3, reps: 2)])                            // started
+        p.add([card(stability: 30, reps: 5)])                           // solid
+        p.add([card(stability: 30, reps: 5), card(stability: 4, reps: 1)])   // one direction short
+        p.add([card(stability: 25, reps: 4), nil])                      // other direction not yet shown
+        p.add([], known: true)                                          // "I already know this"
+        XCTAssertEqual(p, StudyProgress(total: 6, started: 5, solid: 2))
+        XCTAssertEqual(StudyProgress.percent(p.solidFraction), "33%")
+    }
+
+    func testThreshold() {
+        XCTAssertFalse(card(stability: 20.9, reps: 3).isSolid)
+        XCTAssertTrue(card(stability: 21, reps: 3).isSolid)
+        XCTAssertFalse(card(stability: nil, reps: 0).isStarted)
+    }
+
+    func testPercent() {
+        XCTAssertEqual(StudyProgress.percent(0), "0%")
+        XCTAssertEqual(StudyProgress.percent(0.001), "<1%")
+        XCTAssertEqual(StudyProgress.percent(0.012), "1%")
+        XCTAssertEqual(StudyProgress.percent(0.424), "42%")
+        XCTAssertEqual(StudyProgress.percent(0.998), "99%")
+        XCTAssertEqual(StudyProgress.percent(1), "100%")
+        XCTAssertEqual(StudyProgress().solidFraction, 0)
+    }
+}
+
 final class LexiconReaderTests: XCTestCase {
     func testResolveAndForms() throws {
         let reader = try LexiconReader(url: fixture("lexicon.db"))
