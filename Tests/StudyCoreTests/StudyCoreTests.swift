@@ -21,6 +21,28 @@ final class LatinTextTests: XCTestCase {
     }
 }
 
+final class GreekTextTests: XCTestCase {
+    /// Vectors produced by greek-tutor's pipeline/scripts/greek.py (Tests/make_fixtures.py).
+    func testMatchesPipeline() throws {
+        let data = try Data(contentsOf: fixture("greek_text.json"))
+        let v = try JSONSerialization.jsonObject(with: data) as! [String: Any]
+        for (w, e) in v["lexKey"] as! [String: String] { XCTAssertEqual(GreekText.lexKey(w), e, w) }
+        for (w, e) in v["bare"] as! [String: String] { XCTAssertEqual(GreekText.bare(w), e, w) }
+        for (t, e) in v["answerKey"] as! [String: String] { XCTAssertEqual(GreekText.answerKey(t), e, t) }
+        for (t, e) in v["words"] as! [String: [String]] { XCTAssertEqual(GreekText.words(t), e, t) }
+    }
+
+    func testAnswersIgnoreMacronsCaseAndPunctuationButNotAccents() {
+        XCTAssertEqual(GreekText.answerKey("Ὁ Κῦρος ἔπεμψε."), GreekText.answerKey("ὁ κῦρος ἔπεμψε"))
+        XCTAssertEqual(GreekText.answerKey("λῡ́ω"), GreekText.answerKey("λύω"))
+        XCTAssertEqual(GreekText.answerKey("τὸν λόγον"), GreekText.answerKey("τόν λόγον"))
+        XCTAssertEqual(GreekText.answerKey("ταῦτ' εἶπε"), GreekText.answerKey("ταῦτ’ εἶπε"))
+        XCTAssertNotEqual(GreekText.answerKey("λογος"), GreekText.answerKey("λόγος"))
+        XCTAssertNotEqual(GreekText.answerKey("ἡ"), GreekText.answerKey("ἠ"))
+        XCTAssertNotEqual(GreekText.answerKey("τῇ"), GreekText.answerKey("τῆ"))
+    }
+}
+
 final class FSRSTests: XCTestCase {
     /// Review histories from ancient-languages' pipeline/fsrs_check.py, the scheduler's Python twin.
     func testMatchesPythonTwin() throws {

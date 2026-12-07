@@ -1,6 +1,9 @@
 # StudyCore
 
-Shared Swift code for two iOS apps: [Ancient Languages](https://github.com/biganemone/ancient-languages) (a reader for Greek, Latin, Hebrew, Sanskrit, Coptic, Old English and Old Norse) and Latin Tutor (a course built on D'Ooge's *Latin for Beginners*). iOS 17+, no dependencies beyond the system SQLite, Foundation, SwiftUI and WebKit.
+Shared Swift code for three iOS apps:
+- [Ancient Languages](https://github.com/biganemone/ancient-languages), a reader for Greek, Latin, Hebrew, Sanskrit, Coptic, Old English and Old Norse;
+- Latin Tutor, a course built on D'Ooge's *Latin for Beginners*;
+- Greek Tutor, a course in reading and writing Attic Greek (White, North & Hillard, Sidgwick). iOS 17+, no dependencies beyond the system SQLite, Foundation, SwiftUI and WebKit.
 
 | | |
 |---|---|
@@ -10,19 +13,20 @@ Shared Swift code for two iOS apps: [Ancient Languages](https://github.com/bigan
 | `EntryWebView` | Renders dictionary HTML in WebKit, with a configurable stylesheet. Fonts load from the app bundle. |
 | `ParseFormatter` | Readable grammar from AGDT postags, Coptic SCRIPTORIUM tags and Morpheus feature strings ("fem gen sg" → "feminine · genitive · singular", or "gen. sing."). |
 | `LatinText` | Latin lookup keys (case, macrons, æ/œ, i/j, u/v ignored) and answer normalisation, identical to the Python pipelines'. |
+| `GreekText` | Greek keys, identical to the pipelines' `greek.py`. `lexKey` is the lookup key: accents kept, grave → acute, macrons and elision dropped. `bare` has no diacritics. `answerKey` is for grading typed Greek: macrons, case and punctuation are ignored, and accents, breathings and iota subscripts count. `words` tokenises. |
 
 ## Using it
 
 Add the package to an Xcode project: by local path during development, or by URL once published.
 
 ```
-swift test        # macOS: FSRS against its Python twin, LatinText against the pipeline, LexiconReader, ParseFormatter
+swift test        # macOS: FSRS against its Python twin, LatinText and GreekText against the pipelines, LexiconReader, ParseFormatter
 ```
 
 The fixtures in `Tests/StudyCoreTests/Fixtures` come from the Python originals. To regenerate them:
 
 ```
-python3 Tests/make_fixtures.py ../latin-tutor/pipeline ../ancient-languages/pipeline
+python3 Tests/make_fixtures.py ../latin-tutor/pipeline ../ancient-languages/pipeline ../greek-tutor/pipeline/scripts
 ```
 
 The lexicon fixture is synthetic: no dictionary text is included.
